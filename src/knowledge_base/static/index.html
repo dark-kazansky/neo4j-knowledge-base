@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knowledge Base System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Knowledge Base System</h1>
+            <p class="subtitle">Upload documents and search with hybrid BM25 + Vector search</p>
+        </header>
+
+        <main>
+            <!-- Upload Section -->
+            <section class="upload-section">
+                <h2>Upload Document</h2>
+                <div class="upload-container">
+                    <form id="uploadForm">
+                        <div class="file-input-wrapper">
+                            <input type="file" id="fileInput" accept=".txt" multiple required>
+                            <label for="fileInput" class="file-label">
+                                <span class="file-icon">📄</span>
+                                <span class="file-text">Choose text file(s)...</span>
+                            </label>
+                        </div>
+                        <button type="submit" class="btn btn-primary" id="uploadButton">Upload</button>
+                    </form>
+                    <div id="uploadStatus" class="status-message"></div>
+                    
+                    <!-- Progress Display Container -->
+                    <div id="uploadProgress" class="upload-progress" style="display: none;">
+                        <h3>Upload Progress</h3>
+                        <div id="progressList" class="progress-list">
+                            <!-- Progress items will be dynamically inserted here -->
+                        </div>
+                        <div id="uploadSummary" class="upload-summary" style="display: none;">
+                            <!-- Summary will be displayed here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Search Section -->
+            <section class="search-section">
+                <h2>Search Knowledge Base</h2>
+                <div class="search-container">
+                    <form id="searchForm">
+                        <div class="search-input-wrapper">
+                            <input 
+                                type="text" 
+                                id="searchInput" 
+                                placeholder="Enter your search query..." 
+                                required
+                            >
+                            <button type="submit" class="btn btn-search">🔍 Search</button>
+                        </div>
+                    </form>
+                    <div id="searchStatus" class="status-message"></div>
+                </div>
+
+                <!-- Results Section -->
+                <div id="resultsContainer" class="results-container">
+                    <!-- Results will be dynamically inserted here -->
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Powered by Neo4j + Ollama | Hybrid Search (BM25 + Vector Similarity)</p>
+        </footer>
+    </div>
+
+    <!-- Duplicate Resolution Modal -->
+    <div id="duplicateModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Duplicate File Detected</h3>
+            </div>
+            <div class="modal-body">
+                <p id="duplicateMessage"></p>
+                <p id="duplicateType"></p>
+                <div id="applyToAllContainer" class="apply-to-all-container" style="display: none;">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="applyToAllCheckbox">
+                        <span>Apply this choice to all remaining duplicates</span>
+                    </label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="handleDuplicateChoice('skip')">Skip</button>
+                <button class="btn btn-warning" onclick="handleDuplicateChoice('replace')">Replace</button>
+                <button class="btn btn-primary" onclick="handleDuplicateChoice('keep_both')">Keep Both</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
